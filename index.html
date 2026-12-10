@@ -538,56 +538,163 @@
                 </h3>
               </div>
             </div>
-            <div class="mt-8 space-y-5">
-              <div class="border-b border-white/15 pb-4">
-                <p
-                  class="text-xs font-semibold uppercase tracking-wider text-purple-200"
-                >
-                  Bank Name
-                </p>
-                <p class="mt-1 text-lg font-semibold">
-                  Guaranty Trust Bank (GTBank)
-                </p>
-              </div>
-              <div class="border-b border-white/15 pb-4">
-                <p
-                  class="text-xs font-semibold uppercase tracking-wider text-purple-200"
-                >
-                  Account Name
-                </p>
-                <p class="mt-1 text-lg font-semibold">
-                  Champions Christian Global Ministries
-                </p>
-              </div>
-              <div>
-                <p
-                  class="text-xs font-semibold uppercase tracking-wider text-purple-200"
-                >
-                  Account Number
-                </p>
-                <div
-                  class="mt-2 flex flex-wrap items-center justify-between gap-3"
-                >
-                  <p
-                    id="account-number"
-                    class="font-mono text-2xl font-bold tracking-widest text-amber-200"
-                  >
-                    0927059009
-                  </p>
-                  <button
-                    id="copy-account"
-                    class="focus-ring rounded-full bg-white px-4 py-2.5 text-sm font-bold text-royal-deep transition hover:bg-amber-100"
-                    type="button"
-                  >
-                    Copy Account Number
-                  </button>
+            <div
+              class="mt-6 flex w-full rounded-full border border-white/15 bg-white/5 p-1"
+              role="tablist"
+              aria-label="Choose account currency"
+            >
+              <button
+                id="naira-tab"
+                class="currency-tab flex-1 rounded-full bg-[#D4AF37] px-2 py-2.5 text-center text-xs font-bold text-[#2e0750] shadow transition duration-200 focus-ring sm:text-sm"
+                type="button"
+                role="tab"
+                aria-selected="true"
+                aria-controls="naira-panel"
+                tabindex="0"
+              >
+                Naira Account (NGN)
+              </button>
+              <button
+                id="usd-tab"
+                class="currency-tab flex-1 rounded-full bg-white/10 px-2 py-2.5 text-center text-xs font-bold text-white transition duration-200 hover:bg-white/20 focus-ring sm:text-sm"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="usd-panel"
+                tabindex="-1"
+              >
+                USD Domiciliary ($)
+              </button>
+            </div>
+            <div class="mt-5">
+              <section
+                id="naira-panel"
+                class="rounded-2xl border border-amber-200/30 bg-black/10 p-6 opacity-100 transition-opacity duration-200 sm:p-7"
+                role="tabpanel"
+                aria-labelledby="naira-tab"
+              >
+                <div class="space-y-5">
+                  <div class="border-b border-white/15 pb-4">
+                    <p
+                      class="text-xs font-semibold uppercase tracking-wider text-purple-200"
+                    >
+                      Bank Name
+                    </p>
+                    <p class="mt-1 text-lg font-semibold">
+                      Guaranty Trust Bank (GTBank)
+                    </p>
+                  </div>
+                  <div class="border-b border-white/15 pb-4">
+                    <p
+                      class="text-xs font-semibold uppercase tracking-wider text-purple-200"
+                    >
+                      Account Name
+                    </p>
+                    <p class="mt-1 text-lg font-semibold">
+                      Champions Christian Global Ministries
+                    </p>
+                  </div>
+                  <div>
+                    <p
+                      class="text-xs font-semibold uppercase tracking-wider text-purple-200"
+                    >
+                      Account Number
+                    </p>
+                    <p
+                      id="naira-account-number"
+                      class="mt-1 break-all font-mono text-2xl font-bold tracking-wider text-amber-200"
+                    >
+                      0927059009
+                    </p>
+                    <button
+                      class="copy-account focus-ring mt-4 flex w-full items-center justify-center rounded-xl bg-[#D4AF37] px-5 py-3.5 text-sm font-bold text-[#2e0750] transition hover:bg-amber-300"
+                      data-account-target="naira-account-number"
+                      data-copy-status="naira-copy-status"
+                      aria-label="Copy Naira account number"
+                      type="button"
+                    >
+                      Copy Account Number
+                    </button>
+                    <p
+                      id="naira-copy-status"
+                      class="mt-2 min-h-5 text-sm text-amber-100"
+                      aria-live="polite"
+                    ></p>
+                  </div>
                 </div>
-                <p
-                  id="copy-status"
-                  class="mt-2 min-h-5 text-sm text-amber-100"
-                  aria-live="polite"
-                ></p>
-              </div>
+              </section>
+              <section
+                id="usd-panel"
+                class="hidden rounded-2xl border border-amber-200/30 bg-black/10 p-6 opacity-0 transition-opacity duration-200 sm:p-7"
+                role="tabpanel"
+                aria-labelledby="usd-tab"
+                hidden
+              >
+                <div class="space-y-5">
+                  <div class="border-b border-white/15 pb-4">
+                    <p
+                      class="text-xs font-semibold uppercase tracking-wider text-purple-200"
+                    >
+                      Bank Name
+                    </p>
+                    <p class="mt-1 text-lg font-semibold">
+                      Guaranty Trust Bank (GTBank)
+                    </p>
+                  </div>
+                  <div class="border-b border-white/15 pb-4">
+                    <p
+                      class="text-xs font-semibold uppercase tracking-wider text-purple-200"
+                    >
+                      Account Name
+                    </p>
+                    <p class="mt-1 text-lg font-semibold">
+                      Champions Christian Global Ministries
+                    </p>
+                  </div>
+                  <div class="border-b border-white/15 pb-4">
+                    <p
+                      class="text-xs font-semibold uppercase tracking-wider text-purple-200"
+                    >
+                      Account Number
+                    </p>
+                    <p
+                      id="usd-account-number"
+                      class="mt-1 break-all font-mono text-2xl font-bold tracking-wider text-amber-200"
+                    >
+                      0899921724
+                    </p>
+                    <button
+                      class="copy-account focus-ring mt-4 flex w-full items-center justify-center rounded-xl bg-[#D4AF37] px-5 py-3.5 text-sm font-bold text-[#2e0750] transition hover:bg-amber-300"
+                      data-account-target="usd-account-number"
+                      data-copy-status="usd-copy-status"
+                      aria-label="Copy USD account number"
+                      type="button"
+                    >
+                      Copy Account Number
+                    </button>
+                    <p
+                      id="usd-copy-status"
+                      class="mt-2 min-h-5 text-sm text-amber-100"
+                      aria-live="polite"
+                    ></p>
+                  </div>
+                  <div
+                    class="rounded-xl border border-white/10 bg-white/5 px-4 py-3"
+                  >
+                    <p
+                      class="text-xs font-semibold uppercase tracking-wider text-purple-200"
+                    >
+                      SWIFT CODE
+                    </p>
+                    <p class="mt-1 font-mono text-sm text-amber-100">
+                      GTBINGLA
+                    </p>
+                    <p class="mt-1 text-xs text-purple-200">
+                      For international transfers
+                    </p>
+                  </div>
+                </div>
+              </section>
             </div>
             <p
               class="mt-5 rounded-xl border border-amber-300 bg-amber-100 px-4 py-3 text-sm font-semibold leading-6 text-royal-deep"
@@ -903,40 +1010,109 @@
       document.getElementById("copyright-year").textContent =
         new Date().getFullYear();
 
-      const copyButton = document.getElementById("copy-account");
-      const copyStatus = document.getElementById("copy-status");
-      let copyResetTimer;
-      copyButton.addEventListener("click", async () => {
-        const accountNumber = document
-          .getElementById("account-number")
-          .textContent.trim();
-        try {
-          if (navigator.clipboard && window.isSecureContext) {
-            await navigator.clipboard.writeText(accountNumber);
+      const currencyTabs = Array.from(
+        document.querySelectorAll(".currency-tab"),
+      );
+      const accountPanels = currencyTabs.map((tab) =>
+        document.getElementById(tab.getAttribute("aria-controls")),
+      );
+      let panelAnimationFrame;
+
+      function activateCurrencyTab(selectedTab) {
+        currencyTabs.forEach((tab) => {
+          const isSelected = tab === selectedTab;
+          tab.setAttribute("aria-selected", String(isSelected));
+          tab.setAttribute("tabindex", isSelected ? "0" : "-1");
+          tab.classList.toggle("bg-[#D4AF37]", isSelected);
+          tab.classList.toggle("text-[#2e0750]", isSelected);
+          tab.classList.toggle("shadow", isSelected);
+          tab.classList.toggle("bg-white/10", !isSelected);
+          tab.classList.toggle("text-white", !isSelected);
+          tab.classList.toggle("hover:bg-white/20", !isSelected);
+        });
+
+        const selectedPanelId = selectedTab.getAttribute("aria-controls");
+        accountPanels.forEach((panel) => {
+          if (panel.id === selectedPanelId) return;
+          panel.hidden = true;
+          panel.classList.add("hidden");
+          panel.classList.remove("opacity-100");
+          panel.classList.add("opacity-0");
+        });
+
+        const selectedPanel = document.getElementById(selectedPanelId);
+        window.cancelAnimationFrame(panelAnimationFrame);
+        selectedPanel.classList.remove("opacity-100");
+        selectedPanel.classList.add("opacity-0");
+        selectedPanel.hidden = false;
+        selectedPanel.classList.remove("hidden");
+        panelAnimationFrame = window.requestAnimationFrame(() => {
+          selectedPanel.classList.remove("opacity-0");
+          selectedPanel.classList.add("opacity-100");
+        });
+      }
+
+      currencyTabs.forEach((tab, index) => {
+        tab.addEventListener("click", () => activateCurrencyTab(tab));
+        tab.addEventListener("keydown", (event) => {
+          let nextIndex;
+          if (event.key === "ArrowRight") {
+            nextIndex = (index + 1) % currencyTabs.length;
+          } else if (event.key === "ArrowLeft") {
+            nextIndex = (index - 1 + currencyTabs.length) % currencyTabs.length;
+          } else if (event.key === "Home") {
+            nextIndex = 0;
+          } else if (event.key === "End") {
+            nextIndex = currencyTabs.length - 1;
           } else {
-            const temporaryInput = document.createElement("textarea");
-            temporaryInput.value = accountNumber;
-            temporaryInput.setAttribute("readonly", "");
-            temporaryInput.style.position = "fixed";
-            temporaryInput.style.opacity = "0";
-            document.body.appendChild(temporaryInput);
-            temporaryInput.select();
-            const copied = document.execCommand("copy");
-            temporaryInput.remove();
-            if (!copied)
-              throw new Error("Clipboard copy command was rejected.");
+            return;
           }
-          copyButton.textContent = "Copied!";
-          copyStatus.textContent = "Account number copied to clipboard.";
-          window.clearTimeout(copyResetTimer);
-          copyResetTimer = window.setTimeout(() => {
-            copyButton.textContent = "Copy Account Number";
-            copyStatus.textContent = "";
-          }, 2000);
-        } catch (error) {
-          copyStatus.textContent =
-            "Could not access the clipboard. Please copy the account number manually.";
-        }
+          event.preventDefault();
+          currencyTabs[nextIndex].focus();
+          activateCurrencyTab(currencyTabs[nextIndex]);
+        });
+      });
+
+      document.querySelectorAll(".copy-account").forEach((copyButton) => {
+        const accountNumber = document.getElementById(
+          copyButton.dataset.accountTarget,
+        );
+        const copyStatus = document.getElementById(
+          copyButton.dataset.copyStatus,
+        );
+        let copyResetTimer;
+
+        copyButton.addEventListener("click", async () => {
+          try {
+            if (navigator.clipboard && window.isSecureContext) {
+              await navigator.clipboard.writeText(
+                accountNumber.textContent.trim(),
+              );
+            } else {
+              const temporaryInput = document.createElement("textarea");
+              temporaryInput.value = accountNumber.textContent.trim();
+              temporaryInput.setAttribute("readonly", "");
+              temporaryInput.style.position = "fixed";
+              temporaryInput.style.opacity = "0";
+              document.body.appendChild(temporaryInput);
+              temporaryInput.select();
+              const copied = document.execCommand("copy");
+              temporaryInput.remove();
+              if (!copied)
+                throw new Error("Clipboard copy command was rejected.");
+            }
+            copyButton.textContent = "Copied!";
+            copyStatus.textContent = "Account number copied to clipboard.";
+            window.clearTimeout(copyResetTimer);
+            copyResetTimer = window.setTimeout(() => {
+              copyButton.textContent = "Copy";
+              copyStatus.textContent = "";
+            }, 2000);
+          } catch (error) {
+            copyStatus.textContent =
+              "Could not access the clipboard. Please copy the account number manually.";
+          }
+        });
       });
     </script>
 
