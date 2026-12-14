@@ -1002,6 +1002,103 @@
       </section>
     </main>
 
+    <div
+      id="confirmation-modal"
+      class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 hidden"
+      aria-hidden="true"
+    >
+      <section
+        class="relative w-full max-w-lg rounded-2xl border-2 border-[#D4AF37] bg-white p-6 text-center shadow-2xl sm:p-8"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="confirmation-heading"
+        aria-describedby="confirmation-message"
+      >
+        <button
+          id="confirmation-x"
+          class="focus-ring absolute right-3 top-3 rounded-full p-2 text-slate-500 transition hover:bg-purple-50 hover:text-royal-deep"
+          type="button"
+          aria-label="Close confirmation"
+        >
+          <svg
+            class="h-5 w-5"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M6 6l12 12M18 6L6 18"
+            ></path>
+          </svg>
+        </button>
+        <div
+          class="mx-auto flex h-14 w-14 items-center justify-center rounded-full border-2 border-[#D4AF37] bg-royal-soft text-harvest"
+          aria-hidden="true"
+        >
+          <svg
+            class="h-8 w-8"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2.5"
+              d="M5 12.5l4.5 4.5L19 7"
+            ></path>
+          </svg>
+        </div>
+        <h2
+          id="confirmation-heading"
+          class="mt-5 text-2xl font-semibold leading-tight text-royal-deep sm:text-3xl"
+        ></h2>
+        <div
+          id="confirmation-message"
+          class="mt-4 space-y-4 text-sm leading-6 text-slate-600 sm:text-base"
+        >
+          <p>
+            We deeply appreciate your partnership with Champions Christian
+            Global Ministries as we step out in faith to raise Kingdom people
+            and equip transformational leaders.
+          </p>
+          <blockquote
+            class="rounded-r-lg border-l-4 border-[#D4AF37] bg-[#FFFDF7] px-4 py-3 text-left text-sm italic text-slate-700 sm:text-base"
+          >
+            “Now He who supplies seed to the sower, and bread for food, supply
+            and multiply the seed you have sown and increase the fruits of your
+            righteousness.”
+            <cite class="mt-2 block not-italic">
+              <span aria-hidden="true">— </span><strong>2 Corinthians 9:10</strong>
+            </cite>
+          </blockquote>
+          <p>
+            We have received your commitment and will be lifting you, your
+            family, and your prayer requests before the Lord. Thank you for
+            helping us prepare room for the harvest!
+          </p>
+        </div>
+        <div class="mt-5 text-sm leading-6 text-royal-deep">
+          <p class="italic">With love and prayers,</p>
+          <p class="font-bold">Pastor Genesis &amp; Mrs. Adenike Adekunle</p>
+          <p class="text-xs text-slate-500">
+            Setmen, Champions Christian Global Ministries
+          </p>
+        </div>
+        <button
+          id="confirmation-close"
+          class="focus-ring mt-6 inline-flex min-w-32 items-center justify-center rounded-full bg-royal px-7 py-3 font-bold text-white shadow-md transition hover:bg-royal-deep"
+          type="button"
+        >
+          Close
+        </button>
+      </section>
+    </div>
+
     <footer class="bg-[#2e0750] px-5 py-12 text-white sm:px-8">
       <div
         class="mx-auto flex max-w-7xl flex-col justify-between gap-8 sm:flex-row sm:items-center"
@@ -1204,6 +1301,10 @@
       const submitButton = document.getElementById("submit-button");
       const submitLabel = document.getElementById("submit-label");
       const formMessage = document.getElementById("form-message");
+      const confirmationModal = document.getElementById("confirmation-modal");
+      const confirmationHeading = document.getElementById("confirmation-heading");
+      const confirmationX = document.getElementById("confirmation-x");
+      const confirmationClose = document.getElementById("confirmation-close");
       let database;
 
       try {
@@ -1213,19 +1314,49 @@
         console.error("Firebase initialization failed:", error);
       }
 
-      function showMessage(message, isSuccess) {
+      function showError(message) {
         formMessage.textContent = message;
-        formMessage.className = `mb-6 rounded-2xl px-5 py-4 text-sm leading-6 ${isSuccess ? "border border-amber-200 bg-amber-50 text-amber-900" : "border border-red-200 bg-red-50 text-red-800"}`;
+        formMessage.className =
+          "mb-6 rounded-2xl border border-red-200 bg-red-50 px-5 py-4 text-sm leading-6 text-red-800";
       }
+
+      function showConfirmation(fullName) {
+        confirmationHeading.textContent =
+          `Thank You & God Bless You Richly, ${fullName}!`;
+        confirmationModal.classList.remove("hidden");
+        confirmationModal.setAttribute("aria-hidden", "false");
+        document.body.classList.add("overflow-hidden");
+        confirmationX.focus();
+      }
+
+      function closeConfirmation() {
+        confirmationModal.classList.add("hidden");
+        confirmationModal.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("overflow-hidden");
+        submitButton.focus();
+      }
+
+      confirmationX.addEventListener("click", closeConfirmation);
+      confirmationClose.addEventListener("click", closeConfirmation);
+      confirmationModal.addEventListener("click", (event) => {
+        if (event.target === confirmationModal) closeConfirmation();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (
+          event.key === "Escape" &&
+          !confirmationModal.classList.contains("hidden")
+        ) {
+          closeConfirmation();
+        }
+      });
 
       form.addEventListener("submit", async (event) => {
         event.preventDefault();
         if (!form.reportValidity()) return;
 
         if (!database) {
-          showMessage(
+          showError(
             "We could not connect to the registration service. Please contact CCGM leadership directly and try again later.",
-            false,
           );
           return;
         }
@@ -1245,6 +1376,7 @@
           prayerRequest: String(values.get("prayerRequest")).trim(),
           createdAt: serverTimestamp(),
         };
+        const fullName = partner.fullName;
 
         submitButton.disabled = true;
         submitLabel.textContent = "Submitting...";
@@ -1253,15 +1385,11 @@
         try {
           await addDoc(collection(database, "partners"), partner);
           form.reset();
-          showMessage(
-            "Thank you for partnering with Champions Christian Global Ministries! We are grateful for your generosity and will be praying with you as we prepare room for the harvest.",
-            true,
-          );
+          showConfirmation(fullName);
         } catch (error) {
           console.error("Partnership registration failed:", error);
-          showMessage(
+          showError(
             "Your registration could not be submitted right now. Please check your connection and try again, or contact CCGM leadership directly.",
-            false,
           );
         } finally {
           submitButton.disabled = false;
